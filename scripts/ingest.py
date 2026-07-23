@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+from ingest_metadata import add_metadata_to_chunks
 from rag.config import settings
 from rag.loaders import load_path, split_documents
 from rag.vectorstore import upsert_documents
@@ -39,6 +40,7 @@ def main() -> None:
 
     print(f"Loaded {len(documents)} document(s). Splitting into chunks ...")
     chunks = split_documents(documents)
+    chunks = add_metadata_to_chunks(chunks)
     print(f"Upserting {len(chunks)} chunk(s) into '{settings.collection_name}' ...")
     count = upsert_documents(chunks)
     print(f"Done. Stored {count} chunk(s) in {settings.chroma_persist_dir}.")
