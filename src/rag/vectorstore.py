@@ -19,3 +19,9 @@ def upsert_documents(documents: list[Document]) -> int:
     vectorstore = get_vectorstore()
     ids = vectorstore.add_documents(documents)
     return len(ids)
+
+
+def list_documents() -> dict:
+    """Return every stored chunk as a dict with 'ids', 'documents', 'metadatas'."""
+    vectorstore = get_vectorstore()
+    return vectorstore.get(include=["documents", "metadatas"])
