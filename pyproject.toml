@@ -1,0 +1,20 @@
+[project]
+name = "rag-human-resources-agent"
+version = "0.1.0"
+description = "RAG assistant for HR documents using LangChain and local LM Studio models"
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain",
+    "langchain-community",
+    "langchain-chroma",
+    "langchain-openai",
+    "chromadb",
+    "pypdf",
+    "docx2txt",
+    "python-dotenv",
+    "streamlit",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
